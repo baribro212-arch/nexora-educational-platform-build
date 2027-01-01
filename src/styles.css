@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+@theme {
+  --font-sans: 'Manrope Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #f7f6f2;
+  --color-ink: #171717;
+  --color-muted: #777777; /* large text and icons only: 4.1:1 on paper */
+  --color-quiet: #5e5e59; /* small secondary text: 6:1 on paper */
+  --color-green: #244c3b;
+  --color-green-deep: #1a392c;
+  --color-sage: #a9c4b3; /* accents on dark grounds */
+  --color-mist: #e3e9e3;
+  --color-line: #e5e3dd;
+  --color-edge: #8b8982; /* control outlines: 3:1 on paper */
+  --color-wrong: #963a2b;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1.08;
+  --text-4xl: 3.875rem;
+  --text-4xl--line-height: 1.03;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color-scheme: light;
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: 6rem;
+    -webkit-tap-highlight-color: rgb(36 76 59 / 0.12);
+  }
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  h1, h2 { letter-spacing: -0.03em; }
+  h3 { letter-spacing: -0.015em; }
+  p { text-wrap: pretty; }
+  button, a, select, input, summary { touch-action: manipulation; }
+  button, select, summary { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  main:focus { outline: none; }
+  dialog {
+    color: inherit;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: rgb(23 23 23 / 0.45); }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @variant md { padding-inline: 2rem; }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-edge);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms;
+  &:hover { text-decoration-color: currentColor; }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 4px;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  padding: 0.5rem 0.875rem;
+  font-size: 1rem;
+  &::placeholder { color: var(--color-quiet); }
+  &:focus-visible { outline-offset: 0; }
+  &[aria-invalid='true'] { border-color: var(--color-wrong); }
+}
+
+@utility select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23171717' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  text-overflow: ellipsis;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* The practice log draws itself once, left to right. */
+.log-bar { transform-origin: bottom; }
+.log-draw .log-bar { animation: grow 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+@keyframes grow { from { transform: scaleY(0); } }
+
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
