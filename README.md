@@ -10,7 +10,10 @@ npm test           # streaks, study plans, assistant search, content checks
 npm run build      # type-check, then build to dist/
 ```
 
-When you host `dist/`, send unknown paths to `index.html`, because routes are handled in the browser.
+The live site is https://baribro212-arch.github.io/nexora-educational-platform-build/. Every push to `main` tests, builds
+and republishes it (`.github/workflows/pages.yml`).
+
+When you host `dist/` somewhere else, send unknown paths to `index.html`, because routes are handled in the browser.
 
 ## Where things are
 

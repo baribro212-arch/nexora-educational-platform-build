@@ -5,12 +5,15 @@ import { App } from './App'
 import './styles.css'
 
 // An embedded preview does not control the address bar, so it keeps routes in memory.
-const Router = import.meta.env.MODE === 'preview' ? MemoryRouter : BrowserRouter
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Router>
+const app =
+  import.meta.env.MODE === 'preview' ? (
+    <MemoryRouter>
       <App />
-    </Router>
-  </StrictMode>,
-)
+    </MemoryRouter>
+  ) : (
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <App />
+    </BrowserRouter>
+  )
+
+createRoot(document.getElementById('root')!).render(<StrictMode>{app}</StrictMode>)
